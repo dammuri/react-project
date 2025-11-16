@@ -1,15 +1,18 @@
 import { useState } from "react";
-import { Fragment } from "react/jsx-runtime";
 
-function ListGroup() {
-  let data = ["Filming", "Gaming", "CryptoCurrencies"];
+interface Props {
+  Items : string[],
+  Heading : string
+}
+
+function ListGroup({Items, Heading} : Props) {
   const [selectedIndex, setSelectedIndex] = useState(-1)
   return (
-    <Fragment>
-      <h1>List Ghaul</h1>
-      {data.length === 0 && <p>no data found</p>}
+    <>
+      <h1>{Heading}</h1>
+      {Items.length === 0 && <p>no data found</p>}
       <ul className="list-group">
-        {data.map((item, index) => (
+        {Items.map((item, index) => (
           <li
             key={index}
             className={selectedIndex === index ? "list-group-item active" : "list-group-item"}
@@ -19,7 +22,7 @@ function ListGroup() {
           </li>
         ))}
       </ul>
-    </Fragment>
+    </>
   );
 }
 
